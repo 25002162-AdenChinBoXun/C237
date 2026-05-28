@@ -17,12 +17,14 @@ let Expenses = []; // Example in-memory data structure to store expenses
 
 // TASK: Define appropriate routes below
 // HOME PAGE
+// HOME PAGE
 app.get('/', (req, res) => {
-    let totalSpent = 0
+    let totalSpent = 0;
+    
     for (let i = 0; i < Expenses.length; i++) {
-        totalSpent = totalSpent + Number(Expenses[i].amount);
+        totalSpent = totalSpent + Number(Expenses[i].price); 
     }
-    res.render('index', { expenses: Expenses, total: totalSpent });
+    res.render('Home', { expenses: Expenses, total: totalSpent });
 });
 // ADD EXPENSE
 app.get('/add', (req, res) => {
@@ -45,7 +47,7 @@ app.post('/add', (req, res) => {
 // DELETE EXPENSE
 app.post('/delete/:id', (req, res) => {
     let id = req.params.id;
-    expenses.splice(id, 1); // Removes 1 item at the specific index
+    Expenses.splice(id, 1);
     res.redirect('/');
 });
 

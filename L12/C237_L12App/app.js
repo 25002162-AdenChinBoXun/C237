@@ -16,22 +16,38 @@ let Expenses = []; // Example in-memory data structure to store expenses
 
 
 // TASK: Define appropriate routes below
-app.get('/expenses', (req, res) => {
-    res.render('expenses', { expenses: Expenses });
-});
-
-app.post('/expenses', (req, res) => {
-    const { description, amount } = req.body;
-    Expenses.push({ description, amount });
-    res.redirect('/expenses');
-});
-
-//Define a route to render the index page
+// HOME PAGE
 app.get('/', (req, res) => {
-    res.render('index');
+    let totalSpent = 0
+    for (let i = 0; i < Expenses.length; i++) {
+        totalSpent = totalSpent + Number(Expenses[i].amount);
+    }
+    res.render('index', { expenses: Expenses, total: totalSpent });
+});
+// ADD EXPENSE
+app.get('/add', (req, res) => {
+    res.render('add');
 });
 
-// -
+app.post('/add', (req, res) => {
+    let itemName = req.body.item;
+    let itemPrice = req.body.price;
+
+    Expenses.push({ 
+        item: itemName, 
+        price: itemPrice 
+    });
+
+    res.redirect('/');
+});
+
+
+// DELETE EXPENSE
+app.post('/delete/:id', (req, res) => {
+    let id = req.params.id;
+    expenses.splice(id, 1); // Removes 1 item at the specific index
+    res.redirect('/');
+});
 
 // Start the server
 const PORT = process.env.PORT || 3000;

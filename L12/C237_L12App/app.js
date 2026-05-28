@@ -17,7 +17,6 @@ let Expenses = []; // Example in-memory data structure to store expenses
 
 // TASK: Define appropriate routes below
 // HOME PAGE
-// HOME PAGE
 app.get('/', (req, res) => {
     let totalSpent = 0;
     
